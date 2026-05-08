@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr Shetye's Academic Program Maths Questions</title>
+
+<style>
+body{font-family:Arial;background:#f5f5f7;margin:0;}
+header{background:#111;color:white;padding:20px;text-align:center;}
+.container{max-width:900px;margin:auto;padding:20px;}
+
+.topic{background:white;padding:15px;margin:10px 0;border-radius:10px;
+cursor:pointer;border:1px solid #ddd;}
+
+.question{background:white;padding:15px;margin-bottom:12px;border-radius:10px;line-height:1.5;}
+
+.option{border:1px solid #ccc;padding:8px;margin:6px 0;border-radius:6px;cursor:pointer;}
+
+.correct{background:#d1fae5;}
+.wrong{background:#fee2e2;}
+
+.back{margin-bottom:15px;padding:8px 12px;cursor:pointer;
+display:inline-block;background:#111;color:white;border-radius:6px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Dr Shetye's Academic Program Maths Questions</h1>
+</header>
+
+<div class="container" id="app"></div>
+
+<script>
+
+const topics = [
+"Percentage","Profit & Loss","Ratio & Proportion",
+"Time Speed Distance","Time & Work",
+"Number System","Average","Geometry","Algebra","Interest"
+];
+
+const data = {
+
+/* ================= PERCENTAGE ================= */
+"Percentage":[
+{q:"A student scored 150 marks out of a total of 200 marks in an examination. Determine the percentage of marks obtained by the student.",options:["70%","75%","80%","85%"],answer:1},
+{q:"A number is increased by 10% and the final value becomes 220. Find the original number before the increase.",options:["200","180","210","190"],answer:0},
+{q:"Out of 80 students in a class, exactly half of them passed the examination. Calculate the number of students who passed.",options:["30","35","40","45"],answer:2},
+{q:"The price of a commodity is reduced by 20%. If the original price was ₹500, find the reduced price after applying the decrease.",options:["350","400","450","420"],answer:1},
+{q:"A number is equal to 25 when expressed as a percentage of 200. Find the percentage value.",options:["10%","12.5%","15%","20%"],answer:1},
+{q:"A number is first increased by 20% and then decreased by 20%. Find the overall percentage change in the value.",options:["No change","4% decrease","4% increase","2% decrease"],answer:1},
+{q:"The salary of an employee is increased by 25% and then reduced by 20%. Determine the net change in the salary.",options:["No change","5% increase","5% decrease","10% increase"],answer:0},
+{q:"The population of a town increases by 10% every year. Find the percentage increase after two years.",options:["120%","121%","110%","130%"],answer:1},
+{q:"If 40% of a quantity A is equal to 60% of another quantity B, find the ratio A:B.",options:["2:3","3:2","4:3","5:4"],answer:1},
+{q:"The price of a commodity increases by 25%. By what percentage should its consumption be reduced so that total expenditure remains unchanged?",options:["20%","25%","15%","30%"],answer:0}
+],
+
+/* ================= PROFIT & LOSS ================= */
+"Profit & Loss":[
+{q:"A shopkeeper buys an article for ₹100 and sells it for ₹120. Calculate the percentage profit earned by him.",options:["10%","20%","25%","30%"],answer:1},
+{q:"A trader purchases an article for ₹500 and sells it for ₹450. Determine the percentage loss incurred.",options:["5%","10%","15%","20%"],answer:1},
+{q:"The marked price of an article is ₹1000 and a discount of 10% is allowed. Find the final selling price.",options:["800","850","900","950"],answer:2},
+{q:"A shopkeeper gains ₹50 on selling an article whose cost price is ₹250. Find the gain percentage.",options:["10%","15%","20%","25%"],answer:2},
+{q:"A loss of ₹40 is incurred on selling an article for ₹200. Determine the loss percentage.",options:["10%","20%","15%","25%"],answer:1},
+{q:"After allowing a discount of 20% on a marked price of ₹1000, a shopkeeper still gains 25%. Find the cost price of the article.",options:["600","640","700","750"],answer:1},
+{q:"An article is sold after giving successive discounts of 10% and 20%. Find the equivalent single discount.",options:["30%","28%","25%","32%"],answer:1},
+{q:"An article is sold for ₹360 at a profit of 20%. Determine its cost price.",options:["280","300","320","340"],answer:1},
+{q:"A trader buys an article for ₹500 and sells it for ₹600. Find the ratio of profit to cost price.",options:["1:5","1:6","1:4","2:5"],answer:0},
+{q:"A shopkeeper sells an article at a profit of 25%. If he had sold it for ₹40 more, his profit would have been 40%. Find the cost price.",options:["200","160","180","220"],answer:1}
+],
+
+/* ================= RATIO ================= */
+"Ratio & Proportion":[
+{q:"The ratio of A to B is 2:3. If A is equal to 20, find the value of B.",options:["25","30","35","40"],answer:1},
+{q:"Divide ₹100 in the ratio 1:4. Find the two parts.",options:["20,80","25,75","30,70","40,60"],answer:0},
+{q:"If 3:5 = x:20, determine the value of x.",options:["10","12","15","18"],answer:1},
+{q:"Simplify the ratio 8:16 into its lowest form.",options:["1:2","2:3","3:4","4:5"],answer:0},
+{q:"The ratio of two numbers is 4:5 and their sum is 45. Find the two numbers.",options:["20,25","25,20","15,30","10,35"],answer:0},
+{q:"If A:B=2:3 and B:C=4:5, determine the ratio A:C.",options:["8:15","2:5","4:15","3:5"],answer:0},
+{q:"Milk and water are mixed in the ratio 3:2. If water is added to make the ratio 3:4, find the original quantity of milk.",options:["30","45","60","75"],answer:1},
+{q:"A sum of ₹1200 is divided among A, B and C in the ratio 2:3:5. Find the share of B.",options:["300","360","400","500"],answer:1},
+{q:"The present ages of two persons are in the ratio 3:4. After 5 years, the ratio becomes 4:5. Find their present ages.",options:["15,20","12,16","18,24","9,12"],answer:1},
+{q:"If the ratio of two numbers is 7:9 and their difference is 20, find the two numbers.",options:["70,90","35,45","28,36","49,63"],answer:1}
+],
+
+/* ================= TIME SPEED ================= */
+"Time Speed Distance":[
+{q:"A car travels at a constant speed of 60 km per hour for 2 hours. Find the total distance covered by the car.",options:["100","110","120","140"],answer:2},
+{q:"A man travels a distance of 120 km at a speed of 40 km/h. Find the time taken.",options:["2","3","4","5"],answer:1},
+{q:"Convert the speed of 10 metres per second into kilometres per hour.",options:["18","36","54","72"],answer:1},
+{q:"Convert the speed of 36 kilometres per hour into metres per second.",options:["5","10","15","20"],answer:1},
+{q:"A train 100 metres long crosses a pole in 5 seconds. Find its speed.",options:["36","54","72","90"],answer:2},
+{q:"A train crosses a platform problem (standard).",options:["72","90","108","120"],answer:0},
+{q:"Two trains cross each other in opposite directions. Find total length.",options:["300","400","500","600"],answer:2},
+{q:"A boat travels downstream and upstream. Find speed of stream.",options:["2.5","3","4","5"],answer:0},
+{q:"A man travels equal distances at different speeds. Find average speed.",options:["48","50","52","55"],answer:1},
+{q:"Two persons move in opposite directions. Find time when they are 36 km apart.",options:["2","3","4","5"],answer:1}
+],
+
+/* ================= TIME WORK ================= */
+"Time & Work":[
+{q:"A can complete a piece of work in 10 days. Find the portion of work completed by him in one day.",options:["1/5","1/10","1/20","1/2"],answer:1},
+{q:"B can complete a piece of work in 5 days. Determine his one-day work.",options:["1/5","1/10","1/2","1/3"],answer:0},
+{q:"A and B together can complete a work in 10 and 5 days respectively. Find the time taken when working together.",options:["3.33","4","5","2"],answer:0},
+{q:"A pipe fills a tank in 4 hours. Find the rate of filling per hour.",options:["1/2","1/4","1/6","1/8"],answer:1},
+{q:"A can do twice the work of B. Find the ratio of time taken by A and B.",options:["1:2","2:1","1:3","3:1"],answer:0},
+{q:"A can do work in 12 days and B in 18 days. Find combined time.",options:["6","7.2","8","9"],answer:1},
+{q:"A and B share wages according to efficiency. Find B’s share.",options:["100","120","150","180"],answer:0},
+{q:"One pipe fills and another empties a tank. Find net time.",options:["8","10","12","15"],answer:0},
+{q:"A and B work alternately on a project. Find total time required.",options:["8","10","12","15"],answer:1},
+{q:"If 4 men complete a work in 12 days, find number of men needed for 6 days.",options:["6","8","10","12"],answer:1}
+],
+
+/* ================= NUMBER SYSTEM ================= */
+"Number System":[
+{q:"Find the Highest Common Factor (HCF) of the numbers 12 and 18.",options:["2","3","6","9"],answer:2},
+{q:"Find the Least Common Multiple (LCM) of the numbers 4 and 6.",options:["10","12","18","24"],answer:1},
+{q:"How many even numbers are there between 1 and 50 (inclusive)?",options:["24","25","26","27"],answer:1},
+{q:"Identify which of the following numbers is a prime number.",options:["15","21","23","27"],answer:2},
+{q:"Which of the following numbers is divisible by 9?",options:["123","234","345","456"],answer:1},
+{q:"Find the remainder when 2 raised to the power 50 is divided by 7.",options:["1","2","3","4"],answer:3},
+{q:"Find the unit digit of 7 raised to the power 53.",options:["1","3","7","9"],answer:1},
+{q:"Find the greatest number that divides both 252 and 105 exactly.",options:["7","9","21","42"],answer:2},
+{q:"Find the smallest number that must be subtracted from 1000 to make it divisible by 7.",options:["1","2","3","4"],answer:3},
+{q:"Find the remainder when 3 raised to the power 10 is divided by 5.",options:["1","2","3","4"],answer:3}
+],
+
+/* ================= AVERAGE ================= */
+"Average":[
+{q:"Find the average of the numbers 2, 4 and 6.",options:["3","4","5","6"],answer:1},
+{q:"The average of 5 numbers is 20. Find their total sum.",options:["80","90","100","120"],answer:2},
+{q:"The average of three numbers is 30. Two numbers are 20 and 40. Find the third number.",options:["30","25","35","20"],answer:0},
+{q:"The average of 10 numbers is 50. One number is removed and average becomes 48. Find the removed number.",options:["60","70","68","72"],answer:2},
+{q:"Find the average of the first 10 natural numbers.",options:["5","5.5","6","4.5"],answer:1},
+{q:"The average age of 5 persons is 30. After adding one person, average becomes 32. Find age of new person.",options:["40","42","44","45"],answer:2},
+{q:"The average of 4 numbers is 25. Replacing one number increases average to 27. Find replaced number.",options:["25","27","29","31"],answer:2},
+{q:"If each number increases by 2, what happens to average?",options:["15","16","17","18"],answer:2},
+{q:"The average of 8 numbers is 20. Two numbers are 10 and 30. Find average of remaining.",options:["20","18","22","16"],answer:0},
+{q:"Average weight changes after replacement. Find weight removed.",options:["50","55","60","65"],answer:1}
+],
+
+/* ================= GEOMETRY ================= */
+"Geometry":[
+{q:"Find the sum of interior angles of a triangle using basic geometric principles.",options:["90","180","270","360"],answer:1},
+{q:"Find the area of a square whose side length is 10 cm.",options:["100","200","50","150"],answer:0},
+{q:"Find the perimeter of a rectangle with length 10 cm and breadth 5 cm.",options:["20","25","30","40"],answer:2},
+{q:"The radius of a circle is 7 cm. Find its area using π = 22/7.",options:["144","154","164","174"],answer:1},
+{q:"Find the circumference of a circle with radius 7 cm.",options:["22","44","14","28"],answer:1},
+{q:"Find the area of a triangle with sides 3 cm, 4 cm, and 5 cm.",options:["6","12","10","8"],answer:0},
+{q:"Find the volume of a cube whose side is 5 cm.",options:["125","150","100","75"],answer:0},
+{q:"Find the total surface area of a cube of side 4 cm.",options:["64","96","128","144"],answer:1},
+{q:"Find the area of a rectangle of length 12 cm and breadth 8 cm.",options:["96","100","88","104"],answer:0},
+{q:"Find the area of a triangle with base 10 cm and height 6 cm.",options:["30","60","20","40"],answer:0}
+],
+
+/* ================= ALGEBRA ================= */
+"Algebra":[
+{q:"Solve the equation x + 5 = 10 and find the value of x.",options:["3","4","5","6"],answer:2},
+{q:"Solve the equation 2x = 20 and determine x.",options:["5","10","15","20"],answer:1},
+{q:"Solve the equation x² = 16 and find the possible values of x.",options:["±2","±4","±8","±16"],answer:1},
+{q:"Solve the equation x − 3 = 7 and determine x.",options:["10","4","5","7"],answer:0},
+{q:"Solve the equation 3x + 2 = 11.",options:["3","2","4","5"],answer:0},
+{q:"Solve the quadratic equation x² − 5x + 6 = 0.",options:["1,6","2,3","3,4","1,5"],answer:1},
+{q:"Factorise the algebraic expression x² − 9.",options:["(x-3)(x+3)","(x-9)(x+1)","(x-3)(x+1)","(x+3)(x+1)"],answer:0},
+{q:"Evaluate the expression (2 + 3)².",options:["25","20","15","10"],answer:0},
+{q:"Solve 2x + 3y = 12 where x = 3. Find y.",options:["2","3","4","5"],answer:0},
+{q:"Solve the equation x² − 4x + 4 = 0.",options:["2","-2","1","4"],answer:0}
+],
+
+/* ================= INTEREST ================= */
+"Interest":[
+{q:"Find the simple interest on ₹1000 at 10% per annum for 2 years.",options:["100","200","300","400"],answer:1},
+{q:"Find the simple interest on ₹2000 at 5% per annum for 3 years.",options:["200","300","400","500"],answer:1},
+{q:"Find the principal when simple interest is ₹200 at 10% for 2 years.",options:["1000","1200","1500","2000"],answer:0},
+{q:"Find the rate when simple interest is ₹100, principal ₹1000 and time 1 year.",options:["5%","8%","10%","12%"],answer:2},
+{q:"Find the time when simple interest is ₹300, principal ₹1000 and rate 10%.",options:["2","3","4","5"],answer:1},
+{q:"Find the compound interest on ₹1000 at 10% per annum for 2 years.",options:["200","210","220","240"],answer:1},
+{q:"Find the difference between compound interest and simple interest for ₹1000 at 10% for 2 years.",options:["5","10","15","20"],answer:1},
+{q:"Find compound interest on ₹2000 at 5% for 2 years.",options:["200","205","210","220"],answer:1},
+{q:"If ₹1000 becomes ₹1210 in 2 years under compound interest, find the rate.",options:["5%","10%","15%","20%"],answer:1},
+{q:"Find the amount when ₹1500 is invested at 10% compound interest for 2 years.",options:["1800","1815","1820","1850"],answer:1}
+]
+
+};
+
+const app=document.getElementById("app");
+
+function showTopics(){
+app.innerHTML="";
+topics.forEach(t=>{
+let d=document.createElement("div");
+d.className="topic";
+d.innerText=t;
+d.onclick=()=>showQuestions(t);
+app.appendChild(d);
+});
+}
+
+function showQuestions(topic){
+app.innerHTML=`<div class="back" onclick="showTopics()">⬅ Back</div>`;
+data[topic].forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+
+let html=`<b>Q${i+1}. ${q.q}</b>`;
+q.options.forEach((opt,index)=>{
+html+=`<div class="option" onclick="check(this,${index},${q.answer})">${opt}</div>`;
+});
+
+div.innerHTML=html;
+app.appendChild(div);
+});
+}
+
+function check(el,selected,correct){
+let opts=el.parentElement.querySelectorAll(".option");
+opts.forEach(o=>o.onclick=null);
+
+if(selected===correct){
+el.classList.add("correct");
+}else{
+el.classList.add("wrong");
+opts[correct].classList.add("correct");
+}
+}
+
+showTopics();
+
+</script>
+
+</body>
+</html>
